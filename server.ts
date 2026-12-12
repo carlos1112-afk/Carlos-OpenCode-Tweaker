@@ -644,11 +644,11 @@ async function startServer() {
   });
 
   server.on('error', (e: unknown) => {
-    if (e instanceof Error && 'code' in e && (e as any).code === 'EADDRINUSE') {
+    if (e instanceof Error && 'code' in e && e.code === 'EADDRINUSE') {
       console.error(`Port ${PORT} is already in use. Please close the other process or specify a different port.`);
       process.exit(1);
     } else {
-      console.error(`Server error:`, e instanceof Error ? e.message : String(e));
+      console.error(`Server error:`, e);
       process.exit(1);
     }
   });
