@@ -3309,6 +3309,18 @@
       const lineHeight = 20;
       const targetScrollTop = Math.max(0, (currentJsonError.line - 4) * lineHeight);
       textarea.scrollTop = targetScrollTop;
+
+      const lineStart = textarea.value.lastIndexOf('\n', start - 1) + 1;
+      const linePrefix = textarea.value.substring(lineStart, start);
+      const style = getComputedStyle(textarea);
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (context) {
+        context.font = `${style.fontSize} ${style.fontFamily}`;
+        const errorColumnLeft = context.measureText(linePrefix).width;
+        const margin = textarea.clientWidth / 3;
+        textarea.scrollLeft = Math.max(0, errorColumnLeft - margin);
+      }
       onConfigEditorScroll();
 
       showToast(`🎯 Sprung zu Zeile ${currentJsonError.line}, Spalte ${currentJsonError.column}`, 'info');
