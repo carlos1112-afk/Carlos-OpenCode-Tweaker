@@ -644,8 +644,7 @@ async function startServer() {
   });
 
   server.on('error', (e: unknown) => {
-    const err = e as { code?: string };
-    if (err && err.code === 'EADDRINUSE') {
+    if (e instanceof Error && 'code' in e && e.code === 'EADDRINUSE') {
       console.error(`Port ${PORT} is already in use. Please close the other process or specify a different port.`);
       process.exit(1);
     } else {
